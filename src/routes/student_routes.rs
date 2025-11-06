@@ -1,9 +1,10 @@
-use axum::{routing::{get, post}, Router};
+use axum::{routing::post, Router};
 use sqlx::PgPool;
-use crate::controllers::student_controller::{get_students, create_student};
+use crate::controllers::student_controller::upload_excel_handler;
 
-pub fn create_routes(pool: PgPool) -> Router {
-    Router::new()
-        .route("/students", get(get_students).post(create_student))
-        .with_state(pool)
+/// Returns a router with student-related routes
+pub fn student_routes(pool: PgPool) -> Router {
+Router::new()
+.route("/upload", post(upload_excel_handler))
+.with_state(pool)
 }

@@ -1,10 +1,9 @@
 use sqlx::PgPool;
-use anyhow::Result;
+use std::env;
 
-pub async fn connect() -> Result<PgPool> {
-    let db_url = "postgres://postgres:1234@localhost/studentdata";
-    let pool = PgPool::connect(db_url).await?;
-    println!("✅ Connected to PostgreSQL");
-    Ok(pool)
+pub async fn init_db() -> PgPool {
+    dotenvy::dotenv().ok();
+    let database_url = env::var("DATABASE_URL").expect("DATABASE_URL must be set");
+    PgPool::connect(&database_url).await.unwrap()
 }
 
